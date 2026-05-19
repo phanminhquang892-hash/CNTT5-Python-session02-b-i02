@@ -1,13 +1,23 @@
-# weight là chuỗi (str) Python không thể chia chuỗi cho số
+""" 
+Hệ thống bị lỗi vì dùng toán tử or thay vì and.
 
-print("--- HỆ THỐNG NHẬP CHỈ SỐ SINH TỒN ---")
+or chỉ cần đúng 1 điều kiện là được duyệt, nên:
 
-name_patient = input("Nhập tên bệnh nhân : ")
-weight = float(input("Nhập cân nặng bệnh nhân : "))
+16 tuổi nhưng nặng 55kg vẫn được chấp nhận.
+22 tuổi nhưng nặng 45kg cũng được chấp nhận.
 
-print("--- KIỂM TRA DỮ LIỆU LƯU TRỮ ---")
+Trong khi hiến máu phải đủ cả:
 
-print("Bệnh nhân :", name_patient)
-print("Cân nặng đã nhập :", weight)
+Tuổi ≥ 18
+Cân nặng ≥ 50kg
+"""
 
-print("CẢNH BÁO - Kiểu dữ liệu đang lưu là :", type(weight))
+print("--- BLOOD DONOR SCREENING SYSTEM --")
+donor_age = int(input("Enter donor's age: "))
+donor_weight = float(input("Enter donor's weight(kg):"))
+
+# Hệ thống kiểm tra diều kiện hiến máu
+if donor_age >= 18 and donor_weight >= 50:
+    print("Result: ELIGIBLE. Please proceed to the blood donation room.")
+else:
+    print("Result: NOT ELIGIBLE. Thank you for your interest.")
